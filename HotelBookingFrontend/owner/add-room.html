@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Room - StayGlow Owners</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/auth.js?v=1.2"></script>
+    <script src="../js/owner.js?v=1.2"></script>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <!-- Rendered dynamically by auth.js -->
+        </div>
+    </header>
+
+    <main style="max-width: 800px;">
+        <div style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+            <a href="/owner/my-hotels.html" style="color: #a78bfa; text-decoration: none; font-weight: 500; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.25rem; margin-bottom: 0.5rem;">
+                &larr; Back to My Hotels
+            </a>
+            <h1>Add Room to Hotel</h1>
+            <p>Define a new room unit, select its category type, set rates, and append amenities.</p>
+        </div>
+
+        <div id="add-room-alert" class="alert"></div>
+
+        <div class="glass-card">
+            <form id="add-room-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="room-hotel-id" class="form-label">Target Hotel Property</label>
+                        <select id="room-hotel-id" class="form-input" required>
+                            <!-- Populated dynamically by owner.js -->
+                            <option value="" disabled selected>Loading your hotels...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="room-category-id" class="form-label">Room Category Type</label>
+                        <select id="room-category-id" class="form-input" required>
+                            <!-- Populated dynamically by owner.js (Standard, Deluxe, Suite) -->
+                            <option value="" disabled selected>Loading categories...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="room-number" class="form-label">Room Number / Identifier</label>
+                        <input type="text" id="room-number" class="form-input" placeholder="e.g. 101, 204B, Suite A" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="room-price" class="form-label">Price per Night (₹)</label>
+                        <input type="number" id="room-price" class="form-input" min="0" step="0.01" placeholder="99.99" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="room-guests" class="form-label">Max Occupancy (Guests)</label>
+                        <input type="number" id="room-guests" class="form-input" min="1" max="20" placeholder="2" required>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: flex-end; padding-bottom: 0.8rem;">
+                        <label class="checkbox-label" style="width: 100%; justify-content: flex-start; padding: 0.8rem 1rem;">
+                            <input type="checkbox" id="room-available" checked>
+                            <span>Mark Room as Available immediately</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Room Amenities Selection -->
+                <div class="form-group" style="margin-top: 1rem;">
+                    <label class="form-label">Select Room-Specific Amenities</label>
+                    <div class="amenities-checkbox-grid">
+                        <label class="checkbox-label"><input type="checkbox" name="room-amenities" value="WiFi"> <span>Free WiFi</span></label>
+                        <label class="checkbox-label"><input type="checkbox" name="room-amenities" value="Air Conditioning"> <span>Air Conditioning</span></label>
+                        <label class="checkbox-label"><input type="checkbox" name="room-amenities" value="LED TV"> <span>Smart TV</span></label>
+                        <label class="checkbox-label"><input type="checkbox" name="room-amenities" value="King Bed"> <span>King Bed</span></label>
+                        <label class="checkbox-label"><input type="checkbox" name="room-amenities" value="Mini Bar"> <span>Mini Bar</span></label>
+                        <label class="checkbox-label"><input type="checkbox" name="room-amenities" value="Swimming Pool Access"> <span>Pool Access</span></label>
+                        <label class="checkbox-label"><input type="checkbox" name="room-amenities" value="Private Balcony"> <span>Private Balcony</span></label>
+                        <label class="checkbox-label"><input type="checkbox" name="room-amenities" value="Luxury Bathtub"> <span>Bathtub</span></label>
+                    </div>
+                </div>
+
+                <!-- Custom Amenities Input -->
+                <div class="form-group">
+                    <label for="room-amenity-custom" class="form-label">Custom Amenities (Comma-separated)</label>
+                    <input type="text" id="room-amenity-custom" class="form-input" placeholder="e.g. Ocean View, Nespresso Machine, In-room Safe">
+                </div>
+
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                    <a href="/owner/my-hotels.html" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">Save Room Profile</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StayGlow. Built for seamless travels.</p>
+    </footer>
+</body>
+</html>

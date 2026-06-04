@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hotels - StayGlow Owners</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Notice relative paths to files -->
+    <script src="../js/auth.js?v=1.2"></script>
+    <script src="../js/owner.js?v=1.2"></script>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <!-- Rendered dynamically by auth.js -->
+        </div>
+    </header>
+
+    <main>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+                <h1>Your Registered Hotels</h1>
+                <p>Add and manage your hotel details, list rooms, and inspect property metrics.</p>
+            </div>
+            <div>
+                <a href="/owner/add-hotel.html" class="btn btn-primary">+ Add New Hotel</a>
+            </div>
+        </div>
+
+        <div id="owner-hotels-list" class="flex-column gap-1">
+            <!-- Loaded dynamically by owner.js -->
+        </div>
+
+        <h2 class="section-title" style="margin-top: 3rem; margin-bottom: 1.5rem;">Reservations Dashboard</h2>
+        <div class="glass-card booking-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hotel & Room</th>
+                        <th>Guest Name</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="owner-bookings-list">
+                    <!-- Loaded dynamically by owner.js -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StayGlow. Built for seamless travels.</p>
+    </footer>
+</body>
+</html>

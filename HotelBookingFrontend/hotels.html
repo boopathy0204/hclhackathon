@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Hotels - StayGlow Stays</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js?v=1.3"></script>
+    <script src="js/hotels.js?v=1.3"></script>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <!-- Rendered dynamically by auth.js -->
+        </div>
+    </header>
+
+    <main>
+        <div style="border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem; margin-bottom: 2rem;">
+            <h1 style="margin-bottom: 0.25rem;">Available Properties</h1>
+            <p style="margin-bottom: 1.5rem;">Browse hotels, select rooms, and plan your next stay.</p>
+            
+            <div class="glass-card" style="padding: 1.5rem;">
+                <form id="global-search-form" class="flex-column gap-1" onsubmit="searchHotels(event)">
+                    <!-- Destination Field -->
+                    <div class="form-group" style="margin-bottom: 0.5rem;">
+                        <label class="form-label" style="font-weight: 600;">Destination (City or State)</label>
+                        <input type="text" id="search-query" class="form-input" placeholder="Search by city or state (e.g. Chennai, Tamil Nadu)...">
+                    </div>
+                    
+                    <!-- Advanced Filters Row -->
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; align-items: flex-end; width: 100%;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Category</label>
+                            <select id="search-category" class="form-input" style="padding: 0.6rem 0.8rem; font-size: 0.9rem;">
+                                <option value="All">All Categories</option>
+                                <option value="Standard">Standard</option>
+                                <option value="Deluxe">Deluxe</option>
+                                <option value="Suite">Suite</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Max Price (₹/Night)</label>
+                            <input type="number" id="search-price" class="form-input" placeholder="e.g. 5000" style="padding: 0.6rem 0.8rem; font-size: 0.9rem;">
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Check-In</label>
+                            <input type="date" id="search-checkin" class="form-input" style="padding: 0.6rem 0.8rem; font-size: 0.9rem;">
+                        </div>
+                        
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label class="form-label">Check-Out</label>
+                            <input type="date" id="search-checkout" class="form-input" style="padding: 0.6rem 0.8rem; font-size: 0.9rem;">
+                        </div>
+                        
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 0;">
+                            <button type="submit" class="btn btn-primary" style="padding: 0.7rem 1rem; font-size: 0.9rem; flex: 1;">Search</button>
+                            <button type="button" onclick="resetGlobalSearch()" class="btn btn-outline" style="padding: 0.7rem 1rem; font-size: 0.9rem;">Reset</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="hotels-grid" class="hotels-grid">
+            <!-- Loaded dynamically by hotels.js -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StayGlow. Built for seamless travels.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const search = params.get('search');
+            const category = params.get('category');
+            const price = params.get('price');
+            const checkin = params.get('checkin');
+            const checkout = params.get('checkout');
+            
+            let hasParams = false;
+            
+            if (search) {
+                const el = document.getElementById('search-query');
+                if (el) { el.value = search; hasParams = true; }
+            }
+            if (category && category !== 'All') {
+                const el = document.getElementById('search-category');
+                if (el) { el.value = category; hasParams = true; }
+            }
+            if (price) {
+                const el = document.getElementById('search-price');
+                if (el) { el.value = price; hasParams = true; }
+            }
+            if (checkin) {
+                const el = document.getElementById('search-checkin');
+                if (el) { el.value = checkin; hasParams = true; }
+            }
+            if (checkout) {
+                const el = document.getElementById('search-checkout');
+                if (el) { el.value = checkout; hasParams = true; }
+            }
+
+            if (hasParams) {
+                searchHotels();
+            } else {
+                loadAllHotels();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Hotel - StayGlow Owners</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/auth.js?v=1.2"></script>
+    <script src="../js/owner.js?v=1.2"></script>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <!-- Rendered dynamically by auth.js -->
+        </div>
+    </header>
+
+    <main style="max-width: 800px;">
+        <div style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+            <a href="/owner/my-hotels.html" style="color: #a78bfa; text-decoration: none; font-weight: 500; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 0.25rem; margin-bottom: 0.5rem;">
+                &larr; Back to My Hotels
+            </a>
+            <h1>Register New Hotel Property</h1>
+            <p>Fill out the form below to list your hotel on the StayGlow platform.</p>
+        </div>
+
+        <div id="add-hotel-alert" class="alert"></div>
+
+        <div class="glass-card">
+            <form id="add-hotel-form">
+                <div class="form-group">
+                    <label for="hotel-name" class="form-label">Hotel Name</label>
+                    <input type="text" id="hotel-name" class="form-input" placeholder="Grand Palace Resort & Spa" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hotel-address" class="form-label">Street Address</label>
+                    <input type="text" id="hotel-address" class="form-input" placeholder="12 Anna Salai, Teynampet" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hotel-city" class="form-label">City</label>
+                        <input type="text" id="hotel-city" class="form-input" placeholder="Chennai" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hotel-state" class="form-label">State</label>
+                        <input type="text" id="hotel-state" class="form-input" placeholder="Tamil Nadu" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="max-width: 50%;">
+                    <label for="hotel-pincode" class="form-label">Pincode / Postal Code</label>
+                    <input type="text" id="hotel-pincode" class="form-input" placeholder="600018" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="hotel-description" class="form-label">Property Description</label>
+                    <textarea id="hotel-description" class="form-input" style="height: 120px; resize: vertical;" placeholder="Tell travelers about your hotel property, highlights, and surroundings..." required></textarea>
+                </div>
+
+                <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                    <a href="/owner/my-hotels.html" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">Save Hotel Property</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StayGlow. Built for seamless travels.</p>
+    </footer>
+</body>
+</html>

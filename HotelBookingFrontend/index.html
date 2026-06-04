@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayGlow Hotels - Discover Premium Stays</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Load Auth first to set up headers and navbar, then Hotels -->
+    <script src="js/auth.js?v=1.3"></script>
+    <script src="js/hotels.js?v=1.3"></script>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <!-- Populated dynamically by auth.js -->
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1 style="font-weight: 800;">Find Your Next <span style="background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Glow</span> Stay</h1>
+        <p>Browse beautiful boutique hotels and luxury rooms. Book instantly, travel effortlessly.</p>
+        
+        <div class="search-container" style="max-width: 900px; margin: 0 auto; text-align: left;">
+            <form id="global-search-form" class="flex-column gap-1" onsubmit="searchHotels(event)">
+                <!-- Destination Field -->
+                <div class="form-group" style="margin-bottom: 0.5rem;">
+                    <label class="form-label" style="font-weight: 600;">Destination (City or State)</label>
+                    <input type="text" id="search-query" class="form-input" placeholder="Search by city or state (e.g. Chennai, Tamil Nadu)...">
+                </div>
+                
+                <!-- Advanced Filters Row -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; align-items: flex-end; width: 100%;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label">Category</label>
+                        <select id="search-category" class="form-input" style="padding: 0.6rem 0.8rem; font-size: 0.9rem;">
+                            <option value="All">All Categories</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Deluxe">Deluxe</option>
+                            <option value="Suite">Suite</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label">Max Price (₹/Night)</label>
+                        <input type="number" id="search-price" class="form-input" placeholder="e.g. 5000" style="padding: 0.6rem 0.8rem; font-size: 0.9rem;">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label">Check-In</label>
+                        <input type="date" id="search-checkin" class="form-input" style="padding: 0.6rem 0.8rem; font-size: 0.9rem;">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label">Check-Out</label>
+                        <input type="date" id="search-checkout" class="form-input" style="padding: 0.6rem 0.8rem; font-size: 0.9rem;">
+                    </div>
+                    
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 0;">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.7rem 1rem; font-size: 0.9rem; flex: 1;">Search</button>
+                        <button type="button" onclick="resetGlobalSearch()" class="btn btn-outline" style="padding: 0.7rem 1rem; font-size: 0.9rem;">Reset</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <h2 class="section-title">Discover Featured Hotels</h2>
+        <div id="hotels-grid" class="hotels-grid">
+            <!-- Loaded dynamically by hotels.js -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 StayGlow. Built for seamless travels.</p>
+    </footer>
+
+    <script>
+        // Load hotels on startup
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAllHotels();
+        });
+    </script>
+</body>
+</html>
